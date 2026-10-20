@@ -65,7 +65,10 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'(?m)^    #Create IOP  deamon related dirs\n^    mkdir /data/vendor/iop[^\n]*\n\n', ''),
     'vendor/etc/public.libraries.txt': blob_fixup()
         .regex_replace(r'(?m)^libqti-perfd-client\.so\n', ''),
-    'vendor/etc/audio/sku_pineapple/audio_policy_configuration.xml': blob_fixup()
+    (
+        'odm/etc/audio/sku_pineapple_qssi/audio_policy_configuration.xml',
+        'vendor/etc/audio/sku_pineapple/audio_policy_configuration.xml',
+    ): blob_fixup()
         .regex_replace(
             r'(?m)^([ \t]*encodedFormats="[^"\n]*?) AUDIO_FORMAT_LHDC\b',
             r'\1',
