@@ -77,6 +77,14 @@ blob_fixups: blob_fixups_user_type = {
             r'href="/vendor/etc/bluetooth_qti_hearing_aid_audio_policy_configuration\.xml"',
             'href="/vendor/etc/bluetooth_qti_audio_policy_configuration.xml"',
         ),
+    'odm/etc/usecaseKvManager.xml': blob_fixup()
+        .regex_replace(
+            r'(?m)^[ \t]*<keys_and_values CodecFormat="CODEC_TYPE_LHDC"[^>]*>\r?\n'
+            r'(?:[ \t]*(?:<!--[^\n]*-->|<graph_kv [^>]+/>)\r?\n)+'
+            r'[ \t]*</keys_and_values>\r?\n',
+            '',
+        )
+        .regex_replace(r'(CodecFormat="[^"]+),CODEC_TYPE_LHDC(?=[,"])', r'\1'),
     (
         'vendor/bin/hw/vendor.qti.media.c2@1.0-service',
         'vendor/bin/hw/vendor.dolby.media.c2@1.0-service',
