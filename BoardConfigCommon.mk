@@ -114,6 +114,7 @@ TARGET_MERGE_DTBS_WILDCARD := pineapple*-$(notdir $(DEVICE_PATH))
 TARGET_MERGE_DTBOS_WILDCARD := $(notdir $(DEVICE_PATH))*
 
 TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sm8650-modules
+TOUCH_DRIVER_EXT_MODULE ?= xiaomi/touch-driver:kbuild
 TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/mmrm-driver \
     qcom/opensource/mm-drivers/hw_fence \
@@ -144,9 +145,9 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/spu-kernel \
     qcom/opensource/mm-sys-kernel/ubwcp \
     nxp/opensource/driver \
-    xiaomi/touch-driver:kbuild
+    $(TOUCH_DRIVER_EXT_MODULE)
 
-KERNEL_MODULES_CONFIG := $(COMMON_PATH)/configs/modules/$(notdir $(DEVICE_PATH))
+KERNEL_MODULES_CONFIG ?= $(COMMON_PATH)/configs/modules/$(notdir $(DEVICE_PATH))
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULES_CONFIG)/modules.load.system_dlkm))
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULES_CONFIG)/modules.load.vendor_dlkm))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULES_CONFIG)/modules.load.first_stage))
