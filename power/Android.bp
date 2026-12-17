@@ -5,7 +5,8 @@ cc_library_static {
     srcs: [
         "power-mode.cpp",
     ],
-    shared_libs: [
-        "libbase",
-    ],
+    cflags: select(soong_config_variable("power_libperfmgr", "manet_touch_abi"), {
+        "true": ["-DMANET_TOUCH_ABI"],
+        default: [],
+    }),
 }
