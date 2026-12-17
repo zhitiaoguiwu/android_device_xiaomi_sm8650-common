@@ -1,0 +1,40 @@
+# Additional files for the default SM8650 firmware profile.
+
+# Displayfeature (libs)
+odm/lib64/libbarrage.so
+odm/lib64/libfcmintf.so
+odm/lib64/libframecapturemanager.so
+odm/lib64/vendor.xiaomi.hardware.framecapturemanager-V1-ndk.so
+
+# Hotword - from OS3.0.305.0.WNCMIXM
+product/priv-app/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND.apk|368fc8e844306eef0effa37a02040da356d9b1e3
+product/priv-app/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND.apk|1c18b1e33ee0dcfbaeb8d94cbd6f655259e332c3
+system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml|01b74943dc0ae9353883298d36fba94128536c9e
+system_ext/framework/com.android.hotwordenrollment.common.util.jar|86baa7f5ff304ca3dae863a6954ec6b285ff984c
+
+# IMS
+system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimscamera_jni.so
+
+# Media
+system_ext/lib64/libmmparser_lite.so
+
+# QESDK
+vendor/bin/qesdk-manager
+vendor/etc/init/qesdk-manager.rc
+vendor/etc/init/qesdk-secmanager.rc
+vendor/etc/seccomp_policy/qesdk.policy
+vendor/etc/seccomp_policy/qesdksec.policy
+vendor/etc/vintf/manifest/qesdk-manager.xml
+
+# QSAP
+vendor/etc/seccomp_policy/qsap_qapeservice.policy
+
+# RIL
+system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
+
+# SLA
+vendor/bin/hw/vendor.qti.sla.service@1.0-service
+vendor/etc/init/vendor.qti.sla.service@1.0-service.rc
+
+# Widevine DRM
+vendor/apex/com.google.android.widevine.nonupdatable.apex
