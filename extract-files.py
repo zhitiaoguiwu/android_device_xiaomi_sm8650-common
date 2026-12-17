@@ -134,7 +134,7 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'\$\{ro\.boot\.vendor\.qspa:-default\}', 'default'),
 }  # fmt: skip
 
-def create_module(include_legacy=True, extra_file_lists=None):
+def create_module(include_legacy=True):
     module = ExtractUtilsModule(
         'sm8650-common',
         'xiaomi',
@@ -145,8 +145,6 @@ def create_module(include_legacy=True, extra_file_lists=None):
     )
     if include_legacy:
         module.add_proprietary_file('proprietary-files-legacy.txt')
-    for file_list_path in extra_file_lists or []:
-        module.add_proprietary_file(file_list_path)
     return module
 
 
