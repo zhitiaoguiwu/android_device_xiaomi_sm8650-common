@@ -7,8 +7,6 @@ on boot
     chown system system /dev/xiaomi-touch
     chmod 0660 /dev/xiaomi-touch
 
-    chmod 0666 /dev/goodix_fp
-    chown system system /dev/goodix_fp
     chmod 0666 /dev/xiaomi-fp
     chown system system /dev/xiaomi-fp
     chmod 0666 /dev/mifp_id

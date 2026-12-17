@@ -62,6 +62,9 @@
 #Import rc file
 import /vendor/etc/ueventd.qcom.userdebug.rc
 
+# The Goodix fingerprint node is created late by the vendor driver.
+/dev/goodix_fp 0666 system system
+
 
 # Firmware directory Path
 # Below macro will be read by uevent and path will
