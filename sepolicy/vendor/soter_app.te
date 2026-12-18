@@ -1,9 +1,3 @@
-type vendor_soter_app, domain, coredomain;
-
-app_domain(vendor_soter_app)
-net_domain(vendor_soter_app)
-binder_use(vendor_soter_app)
-allow vendor_soter_app app_api_service:service_manager find;
 hal_client_domain(vendor_soter_app, vendor_hal_soter)
 
 get_prop(vendor_soter_app, vendor_fp_payment_prop)
