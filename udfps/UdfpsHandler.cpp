@@ -8,9 +8,10 @@
 
 #include <aidl/android/hardware/biometrics/fingerprint/BnFingerprint.h>
 #include <android-base/logging.h>
-#include <android-base/unique_fd.h>
 
+#include <chrono>
 #include <fstream>
+#include <thread>
 
 #include "UdfpsHandler.h"
 
@@ -42,6 +43,23 @@ static void set(const std::string& path, const T& value) {
     std::ofstream file(path);
     file << value;
 }
+
+#ifdef MANET_LHBM
+constexpr auto kLocalHbmPollInterval = std::chrono::milliseconds(10);
+constexpr auto kLocalHbmTimeout = std::chrono::milliseconds(400);
+constexpr auto kLocalHbmSettleTime = std::chrono::milliseconds(20);
+
+static bool isLocalHbmEnabled() {
+    std::ifstream file(DISP_PARAM_PATH);
+    std::string line;
+    while (std::getline(file, line)) {
+        if (line.find("local_hbm[09]") != std::string::npos) {
+            return line.find(": 1") != std::string::npos;
+        }
+    }
+    return false;
+}
+#endif
 
 }  // anonymous namespace
 
@@ -95,6 +113,21 @@ class XiaomiSM8650UdfpsHander : public UdfpsHandler {
         set(FOD_STATUS_PATH, value);
     }
 
+#ifdef MANET_LHBM
+    // A press can arrive before the panel has resumed and accepted the first command.
+    static void waitForLocalHbm() {
+        const auto deadline = std::chrono::steady_clock::now() + kLocalHbmTimeout;
+        while (!isLocalHbmEnabled() && std::chrono::steady_clock::now() < deadline) {
+            std::this_thread::sleep_for(kLocalHbmPollInterval);
+            set(DISP_PARAM_PATH, DISP_PARAM_LOCAL_HBM_MODE " " DISP_PARAM_LOCAL_HBM_ON);
+        }
+        if (!isLocalHbmEnabled()) {
+            LOG(WARNING) << "Local HBM did not become ready before capture";
+        }
+        std::this_thread::sleep_for(kLocalHbmSettleTime);
+    }
+#endif
+
     void setFingerDown(bool pressed) {
         mDevice->extCmd(mDevice, COMMAND_NIT, pressed ? PARAM_NIT_FOD : PARAM_NIT_NONE);
 
@@ -102,9 +135,17 @@ class XiaomiSM8650UdfpsHander : public UdfpsHandler {
             std::string(DISP_PARAM_LOCAL_HBM_MODE) + " " +
                     (pressed ? DISP_PARAM_LOCAL_HBM_ON : DISP_PARAM_LOCAL_HBM_OFF));
 
+#ifdef MANET_LHBM
         if (pressed) {
-            mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_STATUS, PARAM_FOD_PRESSED);
+            waitForLocalHbm();
         }
+#else
+        if (!pressed) {
+            return;
+        }
+#endif
+        mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_STATUS,
+                        pressed ? PARAM_FOD_PRESSED : PARAM_FOD_RELEASED);
     }
 };
 

@@ -8,6 +8,10 @@ cc_library {
     name: "libudfpshandler",
     vendor: true,
     srcs: ["UdfpsHandler.cpp"],
+    cflags: select(soong_config_variable("XIAOMI_BIOMETRICS_FINGERPRINT", "MANET_LHBM"), {
+        "true": ["-DMANET_LHBM"],
+        default: [],
+    }),
     shared_libs: [
         "libbase",
     ],
