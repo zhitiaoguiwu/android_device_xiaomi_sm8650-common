@@ -134,21 +134,14 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'\$\{ro\.boot\.vendor\.qspa:-default\}', 'default'),
 }  # fmt: skip
 
-def create_module(include_legacy=True):
-    module = ExtractUtilsModule(
-        'sm8650-common',
-        'xiaomi',
-        blob_fixups=blob_fixups,
-        lib_fixups=lib_fixups,
-        namespace_imports=namespace_imports,
-        check_elf=True,
-    )
-    if include_legacy:
-        module.add_proprietary_file('proprietary-files-legacy.txt')
-    return module
-
-
-module = create_module()
+module = ExtractUtilsModule(
+    'sm8650-common',
+    'xiaomi',
+    blob_fixups=blob_fixups,
+    lib_fixups=lib_fixups,
+    namespace_imports=namespace_imports,
+    check_elf=True,
+)
 
 if __name__ == '__main__':
     utils = ExtractUtils.device(module)
