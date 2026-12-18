@@ -1,0 +1,7 @@
+;; Pass-through placeholder for the product compatibility mapping: newer
+;; product ignore files are merged into this version, so this set contains
+;; only new_objects itself.
+(type new_objects)
+(typeattribute new_objects)
+(typeattributeset new_objects
+  ( new_objects))

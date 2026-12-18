@@ -1,0 +1,7 @@
+;; Product app types without an analogue in the 202504 policy baseline.
+(type new_objects)
+(typeattribute new_objects)
+(typeattributeset new_objects
+  ( new_objects
+    vendor_ifaa_app
+    vendor_soter_app))
