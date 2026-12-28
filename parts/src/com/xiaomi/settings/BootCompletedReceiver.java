@@ -42,8 +42,10 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         // Display
         context.startServiceAsUser(new Intent(context, ColorModeService.class),
                 UserHandle.CURRENT);
-        context.startServiceAsUser(new Intent(context, DcDimmingService.class),
-                UserHandle.CURRENT);
+        if (context.getResources().getBoolean(R.bool.config_supportDcDimming)) {
+            context.startServiceAsUser(new Intent(context, DcDimmingService.class),
+                    UserHandle.CURRENT);
+        }
 
         // Override HDR types to enable Dolby Vision
         final DisplayManager displayManager = context.getSystemService(DisplayManager.class);

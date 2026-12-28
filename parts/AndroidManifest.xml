@@ -34,6 +34,7 @@
 
         <provider
             android:name=".display.DcDimmingSettingsProvider"
+            android:enabled="@bool/config_supportDcDimming"
             android:authorities="com.xiaomi.settings.dc_dimming"
             android:exported="true"
             android:permission="android.permission.WRITE_SECURE_SETTINGS">
@@ -49,11 +50,13 @@
 
         <service
             android:name=".display.DcDimmingService"
+            android:enabled="@bool/config_supportDcDimming"
             android:exported="true">
         </service>
 
         <service
             android:name=".display.DcDimmingTileService"
+            android:enabled="@bool/config_supportDcDimming"
             android:exported="true"
             android:icon="@drawable/ic_dc_dimming"
             android:label="@string/dc_dimming_title"

@@ -8,6 +8,10 @@ android_app {
     name: "XiaomiParts",
     certificate: "platform",
     srcs: ["src/**/*.java"],
+    resource_dirs: ["res"] + select(soong_config_variable("xiaomi_parts", "disable_dc_dimming"), {
+        "true": ["res-no-dc"],
+        default: ["res-dc"],
+    }),
     platform_apis: true,
     privileged: true,
     system_ext_specific: true,
@@ -16,7 +20,7 @@ android_app {
         "org.lineageos.settings.resources",
         "SettingsLibTile",
         "vendor.xiaomi.hw.touchfeature-V1-java",
-        "vendor.xiaomi.hardware.displayfeature_aidl-V2-java"
+        "vendor.xiaomi.hardware.displayfeature_aidl-V2-java",
     ],
     required: [
         "privapp_whitelist_com.xiaomi.settings.xml",
