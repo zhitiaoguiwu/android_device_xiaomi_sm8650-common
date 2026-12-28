@@ -2,4 +2,14 @@
 <resources>
     <string name="dc_dimming_title">Anti-flicker</string>
     <string name="dc_dimming_summary">Use DC dimming in light to reduce eye strain</string>
+    <string name="resolution_title">Screen resolution</string>
+    <string name="resolution_summary">Choose the rendering resolution. The panel stays at 1440 × 3200.</string>
+    <string name="resolution_high">High · 1080 × 2400</string>
+    <string name="resolution_full">Full · 1440 × 3200</string>
+    <string name="resolution_confirm">Keep this resolution?</string>
+    <string name="resolution_countdown">%1$d × %2$d · Reverting in %3$d s</string>
+    <string name="resolution_keep">Keep</string>
+    <string name="resolution_revert">Revert</string>
+    <string name="resolution_failed">Could not change the resolution.</string>
+    <string name="resolution_owner_only">Only the device owner can change the screen resolution.</string>
 </resources>

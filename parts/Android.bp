@@ -8,9 +8,9 @@ android_app {
     name: "XiaomiParts",
     certificate: "platform",
     srcs: ["src/**/*.java"],
-    resource_dirs: ["res"] + select(soong_config_variable("xiaomi_parts", "disable_dc_dimming"), {
-        "true": ["res-no-dc"],
-        default: ["res-dc"],
+    resource_dirs: ["res"] + select(soong_config_variable("xiaomi_parts", "manet"), {
+        "true": ["res-manet"],
+        default: ["res-default"],
     }),
     platform_apis: true,
     privileged: true,

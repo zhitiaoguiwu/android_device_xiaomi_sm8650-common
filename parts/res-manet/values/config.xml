@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="config_supportDcDimming">false</bool>
+    <bool name="config_supportResolutionSwitch">true</bool>
 </resources>

@@ -2,4 +2,14 @@
 <resources>
     <string name="dc_dimming_title">防闪烁模式</string>
     <string name="dc_dimming_summary">在低亮度下使用DC调光，降低视觉疲劳</string>
+    <string name="resolution_title">屏幕分辨率</string>
+    <string name="resolution_summary">调整画面渲染分辨率，屏幕物理分辨率保持 1440 × 3200。</string>
+    <string name="resolution_high">高清 · 1080 × 2400</string>
+    <string name="resolution_full">超清 · 1440 × 3200</string>
+    <string name="resolution_confirm">保留此分辨率？</string>
+    <string name="resolution_countdown">%1$d × %2$d · %3$d 秒后自动恢复</string>
+    <string name="resolution_keep">保留</string>
+    <string name="resolution_revert">恢复</string>
+    <string name="resolution_failed">无法更改屏幕分辨率。</string>
+    <string name="resolution_owner_only">仅机主可更改屏幕分辨率。</string>
 </resources>
