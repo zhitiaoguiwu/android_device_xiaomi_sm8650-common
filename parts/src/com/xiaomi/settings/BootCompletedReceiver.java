@@ -7,9 +7,11 @@
 package com.xiaomi.settings;
 
 import android.content.BroadcastReceiver;
+import android.content.ComponentName;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.database.ContentObserver;
 import android.hardware.display.DisplayManager;
 import android.os.Handler;
@@ -23,6 +25,7 @@ import vendor.xiaomi.hw.touchfeature.ITouchFeature;
 
 import com.xiaomi.settings.display.ColorModeService;
 import com.xiaomi.settings.display.DcDimmingService;
+import com.xiaomi.settings.display.ResolutionActivity;
 
 public class BootCompletedReceiver extends BroadcastReceiver {
     private static final String TAG = "XiaomiParts";
@@ -49,6 +52,27 @@ public class BootCompletedReceiver extends BroadcastReceiver {
 
         // Override HDR types to enable Dolby Vision
         final DisplayManager displayManager = context.getSystemService(DisplayManager.class);
+        // Settings handles multiple HWC resolutions. Restore the fallback on
+        // single-resolution builds, including after switching back to stock.
+        if (context.getResources().getBoolean(R.bool.config_supportResolutionSwitch)) {
+            Display display = displayManager.getDisplay(Display.DEFAULT_DISPLAY);
+            if (display != null) {
+                Display.Mode current = display.getMode();
+                boolean multipleSizes = false;
+                for (Display.Mode mode : display.getSupportedModes()) {
+                    if (mode.getPhysicalWidth() != current.getPhysicalWidth()
+                            || mode.getPhysicalHeight() != current.getPhysicalHeight()) {
+                        multipleSizes = true;
+                        break;
+                    }
+                }
+                context.getPackageManager().setComponentEnabledSetting(
+                        new ComponentName(context, ResolutionActivity.class),
+                        multipleSizes ? PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                                : PackageManager.COMPONENT_ENABLED_STATE_DEFAULT,
+                        PackageManager.DONT_KILL_APP);
+            }
+        }
         displayManager.overrideHdrTypes(Display.DEFAULT_DISPLAY,
                 new int[] {HdrCapabilities.HDR_TYPE_DOLBY_VISION, HdrCapabilities.HDR_TYPE_HDR10,
                         HdrCapabilities.HDR_TYPE_HLG, HdrCapabilities.HDR_TYPE_HDR10_PLUS});
