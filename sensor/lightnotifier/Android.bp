@@ -1,0 +1,11 @@
+cc_binary {
+    name: "lightnotifier.xiaomi",
+    vendor: true,
+    srcs: ["LightNotifier.cpp"],
+    init_rc: ["lightnotifier.rc"],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+    ],
+}

@@ -139,6 +139,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     com.android.hardware.contexthub
 
+# Display
+PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*.xml,$(LOCAL_PATH)/configs/display,$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig)
+
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm@1.3.vendor \
@@ -172,8 +175,7 @@ PRODUCT_PACKAGES += \
     libqdMetaData \
     vendor.qti.hardware.display.allocator-service \
     vendor.qti.hardware.display.composer3-V1-ndk.vendor \
-    vendor.qti.hardware.display.composer-service.rc \
-    vendor.qti.hardware.display.composer-service.xml \
+    vendor.qti.hardware.display.composer-service \
     vendor.qti.hardware.display.demura-service
 
 PRODUCT_COPY_FILES += \

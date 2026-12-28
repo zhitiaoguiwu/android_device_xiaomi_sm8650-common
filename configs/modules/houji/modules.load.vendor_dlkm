@@ -262,4 +262,9 @@ nxp-nci.ko
 spcom.ko
 spss_utils.ko
 msm_video.ko
+node_cache.ko
+mtd.ko
+block2mtd.ko
+mtdoops.ko
+mi_thermal_interface.ko
 msm_kgsl.ko

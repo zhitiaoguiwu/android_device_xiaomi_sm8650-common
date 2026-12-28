@@ -1,0 +1,11 @@
+service vendor.lightnotifier /vendor/bin/lightnotifier.xiaomi
+    class hal
+    user system
+    group system
+    disabled
+
+on property:ro.vendor.lightnotifier.enabled=true && property:vendor.lightnotifier.interactive=1
+    start vendor.lightnotifier
+
+on property:vendor.lightnotifier.interactive=0
+    stop vendor.lightnotifier

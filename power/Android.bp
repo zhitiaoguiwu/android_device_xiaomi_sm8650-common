@@ -2,6 +2,7 @@ cc_library_static {
     name: "libperfmgr-ext-xiaomi",
     defaults: ["android.hardware.power-ndk_shared"],
     vendor: true,
+    shared_libs: ["libbase"],
     srcs: [
         "power-mode.cpp",
     ],

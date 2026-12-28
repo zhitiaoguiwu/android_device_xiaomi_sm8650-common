@@ -1,6 +1,13 @@
 {
   "Nodes": [
     {
+      "Name": "GpuMinFreq",
+      "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/min_freq",
+      "Values": ["720000000", "231000000"],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
       "Name": "TopAppUclampMin",
       "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
       "Values": [
@@ -138,6 +145,12 @@
     }
   ],
   "Actions": [
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "GpuMinFreq",
+      "Duration": 600,
+      "Value": "720000000"
+    },
     {
       "PowerHint": "INTERACTION",
       "Node": "TopAppUclampMin",

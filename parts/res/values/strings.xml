@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dc_dimming_title">Anti-flicker</string>
+    <string name="dc_dimming_summary">Use DC dimming in light to reduce eye strain</string>
+</resources>

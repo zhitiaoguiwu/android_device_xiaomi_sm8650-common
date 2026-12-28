@@ -6,6 +6,7 @@ persist.vendor.cne.feature=1
 
 # Graphics
 debug.sf.disable_backpressure=1
+debug.renderengine.vulkan=true
 
 # Media
 media.aac_51_output_enabled=true

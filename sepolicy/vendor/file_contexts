@@ -107,6 +107,7 @@
 /(vendor|system/vendor)/bin/qrtr-lookup           u:object_r:vendor_qrtr_exec:s0
 
 # Sensors
+/vendor/bin/lightnotifier\.xiaomi    u:object_r:vendor_lightnotifier_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.sensors-service\.xiaomi-multihal     u:object_r:hal_sensors_default_exec:s0
 /(odm|vendor/odm|vendor|system/vendor)/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl u:object_r:vendor_hal_citsensorservice_xiaomi_default_exec:s0
 

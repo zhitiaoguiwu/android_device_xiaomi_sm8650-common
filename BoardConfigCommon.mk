@@ -69,6 +69,7 @@ TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/configs/config.fs
 
 # Display
 TARGET_SCREEN_DENSITY := 480
+TARGET_USES_VULKAN := true
 
 # Init
 TARGET_RECOVERY_DEVICE_MODULES := libinit_xiaomi_8650
@@ -105,9 +106,10 @@ BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 TARGET_NEEDS_DTBOIMAGE := true
 
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8650
-TARGET_KERNEL_CLANG_VERSION := r487747c
-TARGET_KERNEL_CONFIG := gki_defconfig vendor/pineapple_GKI.config
-TARGET_KERNEL_CONFIG_EXT += $(COMMON_PATH)/configs/kernel/oss.config
+TARGET_KERNEL_CONFIG := \
+    gki_defconfig \
+    vendor/pineapple_GKI.config \
+    vendor/xiaomi_sm8650_GKI.config
 MERGE_ALL_KERNEL_CONFIGS_AT_ONCE := true
 TARGET_KERNEL_ADDITIONAL_FLAGS += TARGET_BOARD_PLATFORM=$(TARGET_BOARD_PLATFORM)
 TARGET_MERGE_DTBS_WILDCARD := pineapple*-$(notdir $(DEVICE_PATH))
@@ -138,6 +140,7 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/dsp-kernel \
     qcom/opensource/eva-kernel \
     qcom/opensource/video-driver \
+    xiaomi/mi-perf:kbuild \
     qcom/opensource/graphics-kernel \
     qcom/opensource/wlan/platform \
     qcom/opensource/wlan/qcacld-3.0/.kiwi_v2 \
@@ -217,7 +220,7 @@ PRODUCT_PUBLIC_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/product/public
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 
 # Security patch level
-BOOT_SECURITY_PATCH := 2024-02-29
+BOOT_SECURITY_PATCH := 2026-11-01
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
 # VINTF

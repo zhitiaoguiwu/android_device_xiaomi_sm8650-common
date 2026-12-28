@@ -424,6 +424,9 @@ ro.vendor.radio.build_region=cn
 # RCS
 persist.vendor.rcs.singlereg.feature=1
 
+# Sensors
+log.tag.libsensor-boledalgo=W
+
 # USB
 sys.usb.mtp.batchcancel=1
 vendor.usb.rndis.func.name=gsi

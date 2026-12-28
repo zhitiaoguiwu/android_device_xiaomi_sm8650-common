@@ -38,8 +38,12 @@ allow hal_camera_default vendor_displayfeature_device:chr_file { ioctl open read
 allow hal_camera_default vendor_camera_data_file:sock_file { create getattr read setattr unlink write };
 allow hal_camera_default sys_thermal_flash_state:file { getattr write };
 allow hal_camera_default sys_thermal_flash_state:file w_file_perms;
+allow hal_camera_default sys_thermal_flash_state:file r_file_perms;
 allow hal_camera_default sys_thermal_torch_real_level:file { getattr write };
 allow hal_camera_default sys_thermal_torch_real_level:file w_file_perms;
+allow hal_camera_default sys_thermal_torch_real_level:file r_file_perms;
+allow hal_camera_default sysfs_thermal:dir search;
+allow hal_camera_default sysfs_thermal:lnk_file read;
 allow hal_camera_default vendor_miev_device:chr_file { read write };
 
 r_dir_file(hal_camera_default, mnt_vendor_file)

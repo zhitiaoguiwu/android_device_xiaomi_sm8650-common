@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dc_dimming_title">防闪烁模式</string>
+    <string name="dc_dimming_summary">在低亮度下使用DC调光，降低视觉疲劳</string>
+</resources>

@@ -20,6 +20,8 @@ vendor_public_prop(vendor_payment_security_prop)
 vendor_public_prop(vendor_ifaa_support_prop)
 
 # Sensors
+vendor_internal_prop(vendor_lightnotifier_enabled_prop)
+vendor_internal_prop(vendor_lightnotifier_interactive_prop)
 vendor_public_prop(vendor_usedframebuffer_prop)
 
 # Thermal

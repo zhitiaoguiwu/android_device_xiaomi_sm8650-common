@@ -180,6 +180,8 @@ ro.vendor.oem.psno                              u:object_r:vendor_radio_prop:s0
 ro.vendor.oem.sno                               u:object_r:vendor_radio_prop:s0
 
 # Sensors
+ro.vendor.lightnotifier.enabled    u:object_r:vendor_lightnotifier_enabled_prop:s0 exact bool
+vendor.lightnotifier.interactive   u:object_r:vendor_lightnotifier_interactive_prop:s0 exact bool
 persist.vendor.sensors.used.framebuffer         u:object_r:vendor_usedframebuffer_prop:s0
 
 # Thermal
